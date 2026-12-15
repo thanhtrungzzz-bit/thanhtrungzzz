@@ -1,1 +1,177 @@
-
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Dragon Travel — A cinematic space to discover the world.">
+<title>DRAGON TRAVEL — Explore Beyond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b12;--surface:#111824;--text:#f5f6f8;--muted:#9aa6b7;--gold:#d7b77b;--line:rgba(255,255,255,.13);--glass:rgba(10,15,24,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
+.hidden{display:none!important}
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:linear-gradient(115deg,rgba(4,7,13,.91),rgba(4,8,15,.55)),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90") center/cover}
+#gate:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 0,rgba(0,0,0,.28) 75%)}
+.login{position:relative;z-index:1;width:min(460px,100%);padding:clamp(28px,6vw,48px);border:1px solid rgba(255,255,255,.19);border-radius:15px;background:rgba(9,14,23,.72);backdrop-filter:blur(24px);box-shadow:0 35px 100px rgba(0,0,0,.45)}
+.brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.19em;font-size:17px}.brand em{font-style:normal;color:var(--gold)}
+.brand-line{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:24px 0 32px}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--gold);font-weight:700}
+.login h1{font:700 clamp(31px,7vw,43px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;margin:13px 0 10px}
+.login .desc{color:#aeb8c6;font-size:13px;line-height:1.75;margin:0 0 27px}
+.field-label{display:block;font-size:11px;color:#d5dbe4;margin-bottom:9px;letter-spacing:.08em}
+.key-wrap{position:relative}.key-wrap input{width:100%;height:53px;border:1px solid rgba(255,255,255,.17);border-radius:7px;background:rgba(255,255,255,.055);color:#fff;padding:0 48px 0 15px;outline:none;letter-spacing:.12em;transition:.2s}
+.key-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,183,123,.12)}
+#toggleKey{position:absolute;right:9px;top:8px;width:37px;height:37px;border:0;background:transparent;color:#aab4c2;border-radius:5px}
+.submit{margin-top:14px;width:100%;height:52px;border:0;border-radius:7px;background:linear-gradient(110deg,#e4c995,#c5a46b);color:#17130d;font-weight:800;letter-spacing:.08em;transition:.2s}
+.submit:hover{filter:brightness(1.08);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
+#error{min-height:20px;margin-top:10px;color:#ffaaaa;font-size:12px}
+.secure-note{display:flex;gap:8px;align-items:center;color:#7f8b9c;font-size:10px;margin-top:20px;letter-spacing:.04em}
+#site{display:none}.backdrop{position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,9,15,.88),rgba(5,9,15,.38) 62%,rgba(5,9,15,.58)),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=90") center/cover}
+.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 55%)}
+header{height:78px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.11);background:rgba(5,9,15,.28);backdrop-filter:blur(14px)}
+.header-right{display:flex;align-items:center;gap:22px}.status{font-size:10px;color:#b8c2ce;letter-spacing:.17em}.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#8fcb9d;margin:0 9px 1px 0}
+.logout{background:transparent;color:#d7c39e;border:1px solid rgba(215,183,123,.4);padding:9px 13px;border-radius:5px;font-size:10px;letter-spacing:.1em}
+main{width:min(1240px,88%);margin:auto;padding:clamp(65px,9vw,120px) 0 85px}
+.hero-kicker{font-size:10px;letter-spacing:.32em;color:var(--gold);font-weight:700}
+.hero h2{font:800 clamp(52px,9vw,112px)/.95 Manrope,sans-serif;letter-spacing:-.075em;margin:22px 0 23px;max-width:850px}
+.hero h2 span{color:var(--gold)}
+.hero p{max-width:530px;color:#c0c9d4;line-height:1.85;font-size:14px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:29px 0 76px}
+.btn{min-height:45px;padding:0 19px;border-radius:5px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:white;font-size:10px;font-weight:700;letter-spacing:.12em;transition:.2s}
+.btn.gold{background:var(--gold);color:#15120d;border-color:var(--gold)}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+.section-top h3,.upload h3{font:700 25px Manrope,sans-serif;margin:0;letter-spacing:-.04em}
+.section-top p{font-size:10px;color:#9ba7b7;letter-spacing:.16em;margin:0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:13px}
+.photo{position:relative;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:#121a26;min-height:170px}
+.photo:first-child{grid-row:span 2}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s,filter .5s;filter:saturate(.86)}
+.photo:hover img{transform:scale(1.055);filter:saturate(1.08)}
+.photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.photo-info{position:absolute;z-index:1;bottom:17px;left:18px}.photo-info small{font-size:9px;letter-spacing:.2em;color:#e1c99f}.photo-info b{display:block;font:700 18px Manrope;margin-top:5px}
+.upload{margin-top:65px;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:10px;background:rgba(15,22,33,.82);backdrop-filter:blur(15px)}
+.upload-head{display:flex;justify-content:space-between;gap:20px;align-items:start}.upload-head p{color:var(--muted);font-size:12px;line-height:1.7;max-width:540px}
+.drop{margin-top:17px;border:1px dashed rgba(215,183,123,.55);border-radius:8px;padding:29px 18px;text-align:center;background:rgba(215,183,123,.035)}
+.drop .symbol{font-size:27px;color:var(--gold)}.drop b{display:block;margin:8px 0;font:600 15px Manrope}.drop p{margin:0 0 16px;color:#8f9bab;font-size:11px}
+#videoFile{display:none}#fileName{font-size:11px;color:#9da9b9;margin-top:13px;overflow-wrap:anywhere}
+#preview{display:none;width:100%;max-height:480px;margin-top:18px;border-radius:7px;background:#000}
+footer{border-top:1px solid var(--line);padding:23px 6vw;display:flex;justify-content:space-between;gap:15px;color:#7e8a9b;font-size:9px;letter-spacing:.15em}
+@media(max-width:760px){header{height:67px;padding:0 5vw}.status{display:none}main{width:90%;padding-top:67px}.hero h2{letter-spacing:-.065em}.hero-actions{margin-bottom:55px}.grid{grid-template-columns:1fr 1fr;grid-template-rows:230px 175px 175px}.photo:first-child{grid-column:span 2;grid-row:auto}.section-top{align-items:start;flex-direction:column}.upload-head{display:block}.upload-head p{margin-bottom:15px}footer{padding:20px 5vw;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="gate" aria-label="Đăng nhập">
+  <div class="login">
+    <div class="brand">DRAGON <em>TRAVEL</em></div>
+    <div class="brand-line"></div>
+    <div class="kicker">PRIVATE EXPERIENCE / 2026</div>
+    <h1>Mở cánh cửa<br>khám phá.</h1>
+    <p class="desc">Nhập mã KEY của bạn để truy cập không gian hình ảnh và video Dragon Travel.</p>
+    <form id="loginForm">
+      <label class="field-label" for="key">ACCESS KEY</label>
+      <div class="key-wrap">
+        <input id="key" type="password" placeholder="Nhập KEY của bạn" autocomplete="current-password" required>
+        <button id="toggleKey" type="button" aria-label="Hiện hoặc ẩn KEY">◉</button>
+      </div>
+      <button class="submit" id="submit" type="submit">TRUY CẬP KHÔNG GIAN&nbsp; ↗</button>
+      <div id="error" role="status" aria-live="polite"></div>
+    </form>
+    <div class="secure-note">◆ &nbsp; KẾT NỐI RIÊNG TƯ · ACCESS PROTECTED</div>
+  </div>
+</section>
+<div id="site">
+  <div class="backdrop"></div>
+  <header>
+    <div class="brand">DRAGON <em>TRAVEL</em></div>
+    <div class="header-right"><span class="status">PRIVATE ACCESS</span><button class="logout" id="logout">ĐĂNG XUẤT ↗</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">THE ART OF EXPLORING</div>
+      <h2>Beyond the<br><span>ordinary.</span></h2>
+      <p>Đi xa hơn những điều quen thuộc. Khám phá những khung cảnh ngoạn mục, lưu giữ cảm hứng và mở ra câu chuyện của riêng bạn.</p>
+      <div class="hero-actions">
+        <button class="btn gold" id="chooseTop">＋ &nbsp; CHỌN VIDEO</button>
+        <button class="btn" id="explore">KHÁM PHÁ THƯ VIỆN &nbsp; ↓</button>
+      </div>
+    </section>
+    <section id="gallery">
+      <div class="section-top"><h3>Điểm đến nổi bật</h3><p>CURATED VISUAL COLLECTION · 01—05</p></div>
+      <div class="grid">
+        <article class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=90" alt="Núi tuyết hùng vĩ"><div class="photo-info"><small>01 / THE ALPINE</small><b>Chạm tới chân trời</b></div></article>
+        <article class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=90" alt="Thung lũng xanh"><div class="photo-info"><small>02 / WILDERNESS</small><b>Vẻ đẹp tự nhiên</b></div></article>
+        <article class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=90" alt="Bãi biển xanh"><div class="photo-info"><small>03 / OCEAN ESCAPE</small><b>Sắc xanh bất tận</b></div></article>
+        <article class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=90" alt="Bầu trời đêm đầy sao"><div class="photo-info"><small>04 / NIGHT SKY</small><b>Đêm đầy cảm hứng</b></div></article>
+        <article class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=90" alt="Kiến trúc đô thị"><div class="photo-info"><small>05 / CITY LIGHTS</small><b>Nhịp sống thành phố</b></div></article>
+      </div>
+    </section>
+    <section class="upload" id="videoSection">
+      <div class="kicker">YOUR PERSONAL STUDIO</div>
+      <div class="upload-head"><div><h3 style="margin-top:9px">Không gian video của bạn</h3><p>Chọn video từ điện thoại hoặc máy tính để xem trước ngay tại đây. Tệp video không tự động tải lên máy chủ.</p></div></div>
+      <div class="drop">
+        <div class="symbol">↥</div><b>Thả video vào hoặc chọn từ thiết bị</b>
+        <p>Hỗ trợ các định dạng video phổ biến như MP4, MOV, WEBM</p>
+        <label class="btn gold" for="videoFile" style="display:inline-flex;align-items:center">CHỌN TỆP VIDEO</label>
+        <input id="videoFile" type="file" accept="video/*">
+        <div id="fileName">Chưa có video được chọn</div>
+      </div>
+      <video id="preview" controls playsinline></video>
+    </section>
+  </main>
+  <footer><span>© 2026 DRAGON TRAVEL</span><span>EXPLORE MORE · EXPERIENCE MORE</span></footer>
+</div>
+<script>
+const gate=document.getElementById('gate');
+const site=document.getElementById('site');
+const keyInput=document.getElementById('key');
+const errorBox=document.getElementById('error');
+const submit=document.getElementById('submit');
+function enterSite(){gate.classList.add('hidden');site.style.display='block';}
+async function verifySession(){
+  try{const response=await fetch('/api/me',{credentials:'same-origin'});const data=await response.json();if(data.authenticated)enterSite();}
+  catch(_){}
+}
+document.getElementById('toggleKey').addEventListener('click',()=>{
+  keyInput.type=keyInput.type==='password'?'text':'password';
+});
+document.getElementById('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!keyInput.value.trim()){errorBox.textContent='Vui lòng nhập KEY.';return;}
+  submit.disabled=true;submit.textContent='ĐANG XÁC THỰC...';errorBox.textContent='';
+  try{
+    const response=await fetch('/api/login',{
+      method:'POST',credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({key:keyInput.value})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.message||'Không thể đăng nhập.');
+    enterSite();
+  }catch(error){errorBox.textContent=error.message||'Có lỗi kết nối. Vui lòng thử lại.';keyInput.select();}
+  finally{submit.disabled=false;submit.textContent='TRUY CẬP KHÔNG GIAN ↗';}
+});
+document.getElementById('logout').addEventListener('click',async()=>{
+  try{await fetch('/api/logout',{method:'POST',credentials:'same-origin'});}finally{location.reload();}
+});
+document.getElementById('chooseTop').addEventListener('click',()=>document.getElementById('videoFile').click());
+document.getElementById('explore').addEventListener('click',()=>document.getElementById('gallery').scrollIntoView({behavior:'smooth'}));
+let activeVideoUrl='';
+document.getElementById('videoFile').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('video/')){alert('Vui lòng chọn tệp video hợp lệ.');event.target.value='';return;}
+  if(activeVideoUrl)URL.revokeObjectURL(activeVideoUrl);
+  activeVideoUrl=URL.createObjectURL(file);
+  const preview=document.getElementById('preview');
+  preview.src=activeVideoUrl;preview.style.display='block';
+  document.getElementById('fileName').textContent=file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB';
+  preview.scrollIntoView({behavior:'smooth',block:'center'});
+});
+window.addEventListener('beforeunload',()=>{if(activeVideoUrl)URL.revokeObjectURL(activeVideoUrl);});
+verifySession();
+</script>
+</body>
+</html>
